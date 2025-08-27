@@ -1,7 +1,7 @@
-# HR Resource Query Chatbot
+# HR Query Chatbot
 
 ## Overview
-An AI-powered HR assistant chatbot that helps HR teams find employees by answering natural language queries about skills, experience, and project history. The system uses semantic search (RAG) and a modern chat UI to make HR resource allocation fast and intuitive. All LLM generation is performed locally using Llama via Ollama.
+An AI-driven HR assistant chatbot designed to help HR teams quickly identify the right employees by responding to natural language queries about skills, experience, and project history. The system leverages semantic search (RAG) for accurate information retrieval and features a modern, user-friendly chat interface to streamline resource allocation. All LLM responses are generated locally using Llama via Ollama, ensuring speed and data privacy.
 
 ## Features
 - Search employees by skills, experience, projects, and availability
@@ -29,18 +29,12 @@ User (Browser)
    │
    └─ Llama LLM via Ollama (local API)
 ```
-- **Frontend:** Streamlit app for chat, styled with custom CSS
+- **Frontend:** Streamlit app for chat
 - **Backend:** FastAPI app with endpoints for chat and employee search
 - **RAG Logic:** Uses sentence-transformers for embedding queries and employee profiles, retrieves top matches, and generates natural responses using Llama via Ollama
 - **Data:** JSON file with 30+ employee profiles
 
-## Setup & Installation
-1. **Clone the repository**
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. **Install Ollama and Llama model**
+ **Install Ollama and Llama model**
    - Download and install Ollama: https://ollama.com/download
    - Pull a Llama model (e.g., llama2 ):
      ```bash
@@ -84,53 +78,40 @@ User (Browser)
   [ {"id": 1, "name": "Alice Johnson", ...}, ... ]
   ```
 
-## AI Development Process
-- **AI Coding Assistants Used:** Cursor (GPT-4), ChatGPT
-- **How AI Helped:**
-  - Code generation for FastAPI, Streamlit, and RAG logic
-  - Debugging and error resolution (dependency issues, formatting)
-  - Architecture suggestions (project structure, API design)
-  - UI/UX improvements (CSS, message formatting)
-  - **Prompt engineering for Llama/Ollama to produce detailed, comparative, and natural responses**
-- **AI vs Hand-written Code:**
-  - ~70% of code was AI-assisted, especially for data generation, and formatting
-  - Manual intervention for bug fixes, custom logic, and final UI polish
-- **Interesting AI Solutions:**
-  - Markdown/HTML hybrid formatting for chat bubbles
-  - Efficient semantic search using sentence-transformers
-  - Advanced prompt design for Llama/Ollama to mimic human-like HR recommendations
-- **Manual Challenges:**
-  - Handling Streamlit rerun/session state issues
-  - Ensuring CSS changes applied correctly in Streamlit
+Here’s a refined and professional rephrasing of your **AI Development Process** section:
 
-## Technical Decisions
-- **Tech Stack:** Python, FastAPI, Streamlit, sentence-transformers, scikit-learn, numpy, Ollama
-- **RAG Approach:** Used sentence-transformers for local, fast semantic search (no cloud LLM required)
-- **Why Not OpenAI API:**
-  - Chose open-source embeddings and local LLMs for cost and privacy
-  - No external API keys or cloud costs
-- **Local LLM via Ollama:**
-  - Local embedding models and Llama LLM are fast and private
-  - No data leaves your machine
-- **Performance/Cost/Privacy:**
-  - All processing is local, so no data leaves your machine
-  - Fast response times, no API costs
+---
+
+## AI Development Process
+**AI Tools Utilized:** Cursor (GPT-4), ChatGPT
+  **Role of AI in Development:**
+   -Assisted with code generation for FastAPI, Streamlit, and Retrieval-Augmented Generation (RAG) logic
+   -Supported debugging and resolution of issues related to dependencies and formatting
+   -Provided architectural recommendations for project structure and API design
+   -Contributed to UI/UX enhancements, including CSS styling and message formatting
+   -Aided in prompt engineering for Llama/Ollama to generate natural, comparative, and context-aware responses
+
+  **AI vs Manual Coding:**
+   -Approximately 70% of the codebase was AI-assisted, particularly for data creation and formatting tasks
+   -Manual development focused on bug resolution, implementing custom logic, and refining the final UI
+
+  **Noteworthy AI Contributions:**
+   -Creative use of hybrid Markdown/HTML formatting to improve chat bubble presentation
+   -Implementation of efficient semantic search using `sentence-transformers`
+   -Advanced prompt strategies for Llama/Ollama to simulate human-like HR recommendations
+
+  **Manual Development Challenges:**
+   -Managing Streamlit's rerun and session state behavior
+   -Ensuring consistent application of CSS styling within the Streamlit environment
+
+---
 
 ## Future Improvements
-- Add authentication and user management
-- Support for uploading custom employee datasets (CSV/Excel)
-- Integrate with calendar APIs for meeting scheduling
-- Add more advanced LLM-based response generation (OpenAI, Ollama, etc.)
-- Improve UI with avatars, chat bubbles, and mobile responsiveness
-- Add intelligent AI voice response
-- Add analytics dashboard for HR insights
+- Implement user authentication and account management
+- Enable uploading of custom employee datasets (CSV/Excel formats)
+- Integrate with calendar APIs for seamless meeting scheduling
+- Enhance LLM-based response generation using models like OpenAI or Ollama
+- Upgrade UI with avatars, chat bubbles, and mobile-friendly design
+- Incorporate intelligent AI voice responses for interactive communication
+- Develop an analytics dashboard to deliver actionable HR insights
 
-## Troubleshooting
-- If you see connection errors, ensure both backend and frontend are running.
-- If you see errors connecting to Ollama, make sure Ollama is running and the model is pulled (e.g., `ollama run llama2`).
-- For best compatibility, use Python 3.10 or 3.11 and numpy <2.0.
-- If UI changes are not visible, refresh your browser and restart Streamlit.
-
-## Notes
-- The backend uses sentence-transformers for semantic search (RAG)
-- The frontend is a Streamlit chat interface with colored message bubbles and a custom background 
